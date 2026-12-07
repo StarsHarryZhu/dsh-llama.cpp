@@ -1,0 +1,7 @@
+# dsh-llama-cpp bundle layer: register the plugin as one top-level row.
+# This file is the `dsh.bundle.patch` layer (see package.json#dsh.bundle.patch).
+# The row id is also the settings namespace the settings page edits, so the row
+# stays top-level (the settings page only edits top-level rows).
+- insert:
+    - id: dsh-llama-cpp
+      name: dsh-llama-cpp

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "llama.cpp local models",
+    "description": "Run GGUF models on this computer with the plugin's own llama.cpp engine. Start and stop each model and edit all of its parameters here; running models appear in the model picker."
+  }
+}

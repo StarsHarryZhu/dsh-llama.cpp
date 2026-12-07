@@ -1,0 +1,102 @@
+{
+  "name": "dsh-llama-cpp",
+  "version": "0.1.0",
+  "description": "Local llama.cpp models for DeepSeek Harness: the plugin builds its own llama-server engine, runs each model in its own process, lets you start and stop every model and edit all of its parameters on the settings page, and offers running models in the model picker with tool calls, reasoning and image input.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "llama.cpp",
+    "local-models",
+    "gguf"
+  ],
+  "author": "Starfield (https://github.com/StarsHarryZhu)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StarsHarryZhu/dsh-llama.cpp.git"
+  },
+  "homepage": "https://github.com/StarsHarryZhu/dsh-llama.cpp#readme",
+  "bugs": {
+    "url": "https://github.com/StarsHarryZhu/dsh-llama.cpp/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "scripts/engine.mjs",
+    "engine/engine.lock.json",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "README-zh.md",
+    "AGENTS.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "link-dev": "node scripts/link-dev.mjs",
+    "engine:sync": "node scripts/engine.mjs sync",
+    "engine:build": "node scripts/engine.mjs build",
+    "build": "node build.js",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json && node node_modules/typescript/bin/tsc --noEmit -p tsconfig.client.json",
+    "test": "node build.js && node node_modules/vitest/vitest.mjs run"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/dsh-attachment": ">=0.2.2-alpha.2 <0.3.0-0",
+    "@deepseek-ai/dsh-brand": ">=0.2.2-alpha.2 <0.3.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.2.2-alpha.2 <0.3.0-0",
+    "@deepseek-ai/dsh-settings": ">=0.2.2-alpha.2 <0.3.0-0",
+    "@deepseek-ai/dsh-subprocess": ">=0.2.2-alpha.2 <0.3.0-0",
+    "@deepseek-ai/schemastery": "^3.18.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.1",
+    "@types/react": "~18.3.31",
+    "@types/react-dom": "~18.3.7",
+    "jsdom": "^29.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/dsh-llm": ">=0.2.2-alpha.2 <0.3.0-0",
+    "@deepseek-ai/schemastery": "^3.18.5"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-alpha.2 <0.3.0-0"
+  },
+  "license": "MIT"
+}

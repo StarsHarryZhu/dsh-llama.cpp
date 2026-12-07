@@ -1,0 +1,77 @@
+/* dsh-llama-cpp settings page. Colors come from the host's design tokens. */
+.dsh-llama-cpp-settings { display: flex; flex-direction: column; gap: 18px; font-size: 13px; }
+.dsh-llama-cpp-section { display: flex; flex-direction: column; gap: 8px; }
+.dsh-llama-cpp-section h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.dsh-llama-cpp-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dsh-llama-cpp-row h3 { margin-right: auto; }
+.dsh-llama-cpp-note { margin: 0; color: var(--dsw-alias-label-secondary); font-size: 12px; font-weight: 400; }
+.dsh-llama-cpp-note code, .dsh-llama-cpp-alert code { font-size: 11px; overflow-wrap: anywhere; }
+.dsh-llama-cpp-error { color: var(--dsw-alias-state-error-primary); font-size: 12px; }
+.dsh-llama-cpp-warn { margin: 0; color: var(--dsw-alias-state-warning-primary, var(--dsw-alias-label-secondary)); font-size: 12px; }
+
+.dsh-llama-cpp-alert {
+  display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--dsw-alias-state-error-primary); color: inherit;
+}
+.dsh-llama-cpp-alert strong { color: var(--dsw-alias-state-error-primary); font-weight: 600; }
+.dsh-llama-cpp-alert pre {
+  margin: 4px 0 0; padding: 6px 8px; max-height: 240px; overflow: auto; border-radius: 6px;
+  background: var(--dsw-alias-bg-layer-1, transparent); font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.dsh-llama-cpp-alert summary { cursor: pointer; font-size: 12px; }
+
+.dsh-llama-cpp-models { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.dsh-llama-cpp-model {
+  display: flex; flex-direction: column; gap: 8px; padding: 10px 12px;
+  border: 1px solid var(--dsw-alias-border-l2); border-radius: 10px; background: var(--dsw-alias-bg-layer-2);
+}
+.dsh-llama-cpp-model-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dsh-llama-cpp-model-name { font-weight: 600; }
+.dsh-llama-cpp-model-head code { color: var(--dsw-alias-label-secondary); font-size: 12px; }
+.dsh-llama-cpp-spacer { flex: 1; }
+.dsh-llama-cpp-badge {
+  padding: 0 7px; border-radius: 6px; font-size: 11px; line-height: 18px; border: 1px solid currentColor;
+  color: var(--dsw-alias-label-secondary);
+}
+.dsh-llama-cpp-badge[data-state="running"] { color: var(--dsw-alias-state-success-primary, var(--dsw-alias-label-primary)); }
+.dsh-llama-cpp-badge[data-state="exited"], .dsh-llama-cpp-badge[data-state="error"] { color: var(--dsw-alias-state-error-primary); }
+.dsh-llama-cpp-badge[data-state="starting"], .dsh-llama-cpp-badge[data-state="downloading"], .dsh-llama-cpp-badge[data-state="loading"] {
+  color: var(--dsw-alias-state-business-primary, var(--dsw-alias-label-primary));
+}
+
+.dsh-llama-cpp-progress { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.dsh-llama-cpp-progress .dsh-llama-cpp-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dsh-llama-cpp-spinner {
+  flex: none; width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid var(--dsw-alias-border-l2); border-top-color: var(--dsw-alias-label-primary);
+  animation: dsh-llama-cpp-spin 0.9s linear infinite;
+}
+@keyframes dsh-llama-cpp-spin { to { transform: rotate(360deg); } }
+
+.dsh-llama-cpp-group { display: flex; flex-direction: column; gap: 8px; }
+.dsh-llama-cpp-group > summary { cursor: pointer; font-weight: 500; padding: 2px 0; }
+.dsh-llama-cpp-group[open] > summary { margin-bottom: 6px; }
+.dsh-llama-cpp-group[open] { padding-bottom: 4px; }
+.dsh-llama-cpp-group > :not(summary) { margin-bottom: 10px; }
+
+.dsh-llama-cpp-field { display: flex; flex-direction: column; gap: 4px; max-width: 420px; }
+.dsh-llama-cpp-field > span { font-weight: 500; }
+.dsh-llama-cpp-field input, .dsh-llama-cpp-field select {
+  padding: 5px 8px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-2); color: inherit; font: inherit; max-width: 100%;
+}
+.dsh-llama-cpp-field input:disabled { opacity: 0.6; }
+.dsh-llama-cpp-check { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; cursor: pointer; max-width: 420px; }
+.dsh-llama-cpp-check small { flex-basis: 100%; padding-left: 22px; }
+
+.dsh-llama-cpp-button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 0; border-radius: 7px;
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.dsh-llama-cpp-button:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); }
+.dsh-llama-cpp-button[data-primary] { border: 1px solid var(--dsw-alias-border-l4); }
+.dsh-llama-cpp-button:disabled { opacity: 0.5; cursor: default; }
+.dsh-llama-cpp-button:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary, var(--dsw-alias-label-primary)); outline-offset: -2px;
+}
+.dsh-llama-cpp-danger { align-self: flex-start; color: var(--dsw-alias-state-error-primary); }
