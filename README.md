@@ -1,5 +1,7 @@
 # dsh-llama.cpp
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Run GGUF models on your own machine and use them in DeepSeek Harness like any other model.**
 
 [English](README.md) · [简体中文](README-zh.md)
@@ -128,4 +130,4 @@ npm test
 
 ## License
 
-MIT. The compiled engine contains llama.cpp and other third-party code; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT © 2026 Starfield. See [LICENSE](LICENSE). The compiled engine contains llama.cpp and other third-party code; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

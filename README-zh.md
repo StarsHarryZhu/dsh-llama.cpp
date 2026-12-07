@@ -1,5 +1,7 @@
 # dsh-llama.cpp
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **在本机运行 GGUF 模型，像其他模型一样在 DeepSeek Harness 里使用。**
 
 [English](README.md) · 简体中文
@@ -128,4 +130,4 @@ npm test
 
 ## 许可
 
-MIT。编译出的引擎包含 llama.cpp 等第三方代码，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+MIT © 2026 Starfield，见 [LICENSE](LICENSE)。编译出的引擎包含 llama.cpp 等第三方代码，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
