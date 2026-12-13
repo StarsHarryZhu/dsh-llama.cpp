@@ -15,12 +15,12 @@ import type { Context, Volatile } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import type {} from '@deepseek-ai/dsh-llm'
 import type {} from '@deepseek-ai/dsh-subprocess'
-import type { AttachmentStore, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
+import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
 import { LlamaCppAdapter } from './host/adapter.ts'
 import { ModelManager } from './host/manager.ts'
 import type { Spawner } from './host/server.ts'
 import { outsideTransactions, SettingsWriter, type SettingsLike } from './host/status-writer.ts'
-import type { ImageReader } from './host/wire.ts'
+import { requestImageTarget, type ImageReader, type ImageRequestTarget } from './host/wire.ts'
 import { PLUGIN_ID, PROVIDER, readGlobals, readModels, readRequest } from './shared/settings.ts'
 
 export const name = PLUGIN_ID
@@ -48,10 +48,15 @@ export const Config: z<Config> = z.object({
 }) as unknown as z<Config>
 
 /** Services read beyond the injected ones. */
+/** The part of the attachment store this plugin uses, in DSH 0.3's shape. */
+interface AttachmentsLike {
+  readImageRequest(ref: ImageAttachmentRef, target: ImageRequestTarget, signal?: AbortSignal): Promise<{ data: Uint8Array; mediaType: string }>
+}
+
 interface HostContext {
   get(name: 'settings'): SettingsLike | undefined
   get(name: 'hmr'): unknown
-  get(name: 'attachments'): AttachmentStore | undefined
+  get(name: 'attachments'): AttachmentsLike | undefined
   on(name: 'loader/volatile-update', listener: () => void): () => void
 }
 
@@ -98,7 +103,7 @@ export function apply(ctx: Context, config: Config): void {
     const attachments = host.get('attachments')
     if (attachments === undefined) return undefined
     return async (ref: ImageAttachmentRef, signal?: AbortSignal) => {
-      const image = await attachments.readImageRequest(ref, { width: ref.width, height: ref.height, maxBytes: ref.bytes }, signal)
+      const image = await attachments.readImageRequest(ref, requestImageTarget(ref), signal)
       return { data: image.data, mediaType: image.mediaType }
     }
   }

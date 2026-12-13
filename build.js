@@ -227,7 +227,8 @@ async function selfCheck(source) {
   if (!keyed('plugins.bundle.config').includes(PACKAGE_NAME)) fail('apply(ctx) did not register the settings page')
   if (!dictionaries.includes(PACKAGE_NAME)) fail('apply(ctx) did not register the dictionaries')
   if (appended.length !== 1 || appended[0].attributes['data-plugin'] !== PACKAGE_NAME) fail('apply(ctx) did not mount exactly one tagged stylesheet')
-  if (registered.length !== 1) fail(`apply(ctx) registered ${registered.length} slot entries; expected exactly 1`)
+  if (!registered.some(entry => entry.name === 'settings.models.footer' && entry.id === PACKAGE_NAME)) fail('apply(ctx) did not register the Settings → Models block')
+  if (registered.length !== 2) fail(`apply(ctx) registered ${registered.length} slot entries; expected exactly 2`)
   for (const dispose of disposers.reverse()) dispose()
   if (registered.length !== 0 || dictionaries.length !== 0 || appended[0].parent !== false) {
     fail('disposing the plugin left a registration or the stylesheet behind')

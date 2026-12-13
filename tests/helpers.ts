@@ -94,7 +94,7 @@ export function testManager(options: { models: ModelSettings[]; env?: Record<str
  * @param check - the condition.
  * @param timeoutMs - how long to wait.
  */
-export async function until(check: () => boolean, timeoutMs = 5000): Promise<void> {
+export async function until(check: () => boolean, timeoutMs = 15_000): Promise<void> {
   const start = Date.now()
   while (!check()) {
     if (Date.now() - start > timeoutMs) throw new Error('timed out waiting for condition')

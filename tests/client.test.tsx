@@ -65,7 +65,9 @@ function loadClient(stored: Record<string, unknown>) {
   ;(exports.apply as (ctx: unknown) => void)(ctx)
   const entry = registrations.find(item => item.name === 'plugins.bundle.config')
   if (entry === undefined) throw new Error('no settings page registered')
-  return { Settings: entry.component as Component, mutations, host }
+  const block = registrations.find(item => item.name === 'settings.models.footer')
+  if (block === undefined) throw new Error('no Settings → Models block registered')
+  return { Settings: entry.component as Component, ModelsBlock: block.component as Component, block, mutations, host }
 }
 
 const qwen = { ...MODEL_DEFAULTS, id: 'qwen4', name: 'Qwen4 35B', source: 'hf', repo: 'unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_M' }
@@ -121,6 +123,19 @@ describe('settings page', () => {
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 700)) })
     const saved = (mutations[0]?.[0] as { value: Array<{ id: string }> }).value
     expect(saved.map(entry => entry.id)).toEqual(['qwen4', 'model'])
+  })
+})
+
+describe('Settings → Models block', () => {
+  it('shows the same settings at the bottom of the Models page and starts models from there', async () => {
+    const { ModelsBlock, block, mutations } = loadClient({ models: [qwen], status: { engine: { found: true, bundled: true, path: '/e' }, models: {} } })
+    expect(block).toMatchObject({ id: 'dsh-llama-cpp', locale: 'dsh-llama-cpp' })
+    render(<ModelsBlock />)
+    expect(screen.getByText('Local models (llama.cpp)')).toBeTruthy()
+    expect(document.body.textContent).toContain('Qwen4 35B')
+    await act(async () => { fireEvent.click(screen.getByText('Start')) })
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)) })
+    expect(mutations.flat().find(op => op.path[0] === 'request')).toMatchObject({ op: 'set', value: { action: 'start', modelId: 'qwen4' } })
   })
 })
 

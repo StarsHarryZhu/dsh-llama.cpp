@@ -21,7 +21,7 @@ The host modules behind the entry. They find the engine, turn a model entry into
 - `manager.ts` — all processes, requests, auto-start, status.
 - `status-writer.ts` — serial writes into the settings row.
 - `adapter.ts` — the `llama-cpp` provider.
-- `wire.ts` — DSH request to chat-completions body; thinking control.
+- `wire.ts` — DSH request to chat-completions body; thinking control; the request image target.
 - `sse.ts` — SSE parsing, chunk translation, HTTP error codes.
 
 ## 4. Progress

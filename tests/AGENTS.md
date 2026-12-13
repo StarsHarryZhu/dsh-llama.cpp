@@ -14,11 +14,11 @@ The vitest specs. The manager and adapter specs run real child processes of a fa
 - `helpers.ts` — fake engine wrapper, child-process spawner, test manager, waiting helper.
 - `fixtures` — the fake llama-server.
 - `manager.test.ts` — start, stop, nonces, crash, load failure, out of memory, deleted and stale models, auto-start, dispose.
-- `adapter.test.ts` — listing, reasoning efforts, streaming order, tool calls, overflow, crash mid-request, replaced process.
+- `adapter.test.ts` — listing, reasoning efforts, streaming order, tool calls, overflow, crash mid-request, replaced process, the DSH 0.3 image target.
 - `args.test.ts` — shell splitting, flag mapping, launch, fingerprint, settings readers.
 - `wire.test.ts` — message conversion, images, tool images, request body, thinking control.
 - `sse.test.ts` — SSE splitting, chunk translation, usage, HTTP errors, props, crash reasons.
-- `client.test.tsx` — the built settings page: summary, save before start, live status and crash, missing engine, adding a model.
+- `client.test.tsx` — the built settings page: summary, save before start, live status and crash, missing engine, adding a model, the Settings → Models block.
 - `manifest.test.ts` — identity, engine range, browser half, titles, bundle row, engine lock, built files.
 - `agents-md.test.ts` — every tracked folder carries a correct four-section AGENTS.md.
 

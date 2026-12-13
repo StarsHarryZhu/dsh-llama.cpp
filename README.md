@@ -32,7 +32,7 @@ DeepSeek Harness
 
 ## Requirements
 
-- DeepSeek Harness `>= 0.2.2-alpha.2 < 0.3.0-0`, with Node.js `^22.19.0` or `>= 24.0.0`.
+- DeepSeek Harness 0.3.0 (`>= 0.3.0-0 < 0.3.1-0`, so 0.3.0 prereleases such as `0.3.0-rc.1` work too), with Node.js `^22.19.0` or `>= 24.0.0`.
 - To build the engine: CMake and the Xcode command line tools on macOS. For models from Hugging Face, Homebrew's `openssl@3` is linked statically so downloads can use HTTPS.
 - Enough memory (or VRAM) for the model. GGUF models are memory-mapped, so a model can be larger than free RAM, but it will be slow.
 
@@ -60,7 +60,7 @@ Open the Plugins page in DSH and install this folder from its local path (`link:
 
 ## Settings
 
-Open the plugin from the **Plugins** page in the web UI.
+Open the plugin from the **Plugins** page in the web UI. The same settings also appear at the bottom of **Settings → Models** as **Local models (llama.cpp)**; both places edit the same values.
 
 ### Engine
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-llama-cpp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Local llama.cpp models for DeepSeek Harness: the plugin builds its own llama-server engine, runs each model in its own process, lets you start and stop every model and edit all of its parameters on the settings page, and offers running models in the model picker with tool calls, reasoning and image input.",
   "keywords": [
     "dsh-plugin",
@@ -56,11 +56,11 @@
   "dependencies": {},
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.0.2",
-    "@deepseek-ai/dsh-attachment": ">=0.2.2-alpha.2 <0.3.0-0",
-    "@deepseek-ai/dsh-brand": ">=0.2.2-alpha.2 <0.3.0-0",
-    "@deepseek-ai/dsh-llm": ">=0.2.2-alpha.2 <0.3.0-0",
-    "@deepseek-ai/dsh-settings": ">=0.2.2-alpha.2 <0.3.0-0",
-    "@deepseek-ai/dsh-subprocess": ">=0.2.2-alpha.2 <0.3.0-0",
+    "@deepseek-ai/dsh-attachment": ">=0.3.0-0 <0.3.1-0",
+    "@deepseek-ai/dsh-brand": ">=0.3.0-0 <0.3.1-0",
+    "@deepseek-ai/dsh-llm": ">=0.3.0-0 <0.3.1-0",
+    "@deepseek-ai/dsh-settings": ">=0.3.0-0 <0.3.1-0",
+    "@deepseek-ai/dsh-subprocess": ">=0.3.0-0 <0.3.1-0",
     "@deepseek-ai/schemastery": "^3.18.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
@@ -75,7 +75,7 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.2",
-    "@deepseek-ai/dsh-llm": ">=0.2.2-alpha.2 <0.3.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.3.0-0 <0.3.1-0",
     "@deepseek-ai/schemastery": "^3.18.5"
   },
   "dsh": {
@@ -96,7 +96,7 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.2-alpha.2 <0.3.0-0"
+    "dsh": ">=0.3.0-0 <0.3.1-0"
   },
   "license": "MIT"
 }

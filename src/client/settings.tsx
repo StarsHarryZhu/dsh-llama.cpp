@@ -104,6 +104,26 @@ export function createSettings(form: ConfigFormLike) {
   }
 }
 
+/**
+ * The same settings as a block at the bottom of DSH's Settings → Models page
+ * (`settings.models.footer`): a title and a line of context over the page.
+ * @param form - the plugin's settings form.
+ * @returns the block component.
+ */
+export function createModelsBlock(form: ConfigFormLike) {
+  const Settings = createSettings(form)
+  return function LlamaCppModelsBlock(props: { t?: Translate }): ReactNode {
+    const t = props.t ?? fallbackT
+    return (
+      <section className="dsh-llama-cpp-models-block">
+        <h3 className="dsh-llama-cpp-models-block-title">{t('modelsPage.title')}</h3>
+        <p className="dsh-llama-cpp-note">{t('modelsPage.intro')}</p>
+        <Settings view="page" t={t} />
+      </section>
+    )
+  }
+}
+
 type SaveState = 'idle' | 'saving' | 'saved' | 'failed'
 
 /** Draft values over the stored ones, saved 600 ms after the last edit. */

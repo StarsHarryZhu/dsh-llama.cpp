@@ -114,4 +114,10 @@ describe('llama-cpp provider', () => {
     await test.manager.start('fake')
     await expect(collect(prepared.stream(request('hi')))).rejects.toMatchObject({ code: MODEL_EXITED_CODE })
   })
+
+  it('asks for request images in DSH 0.3\'s shape, unshrunk', async () => {
+    const { adapter } = await running()
+    const image = { attachmentId: 'a', width: 640, height: 480, bytes: 12345, mediaType: 'image/png' } as never
+    expect(adapter.imageRequestTarget('llama-cpp', 'fake', image)).toMatchObject({ width: 640, height: 480, maxImageBytes: 12345, imageTargetBytes: 12345 })
+  })
 })

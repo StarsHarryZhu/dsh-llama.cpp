@@ -32,7 +32,7 @@ DeepSeek Harness
 
 ## 环境要求
 
-- DeepSeek Harness `>= 0.2.2-alpha.2 < 0.3.0-0`，Node.js `^22.19.0` 或 `>= 24.0.0`。
+- DeepSeek Harness 0.3.0（`>= 0.3.0-0 < 0.3.1-0`，`0.3.0-rc.1` 这类 0.3.0 预览版也能用），Node.js `^22.19.0` 或 `>= 24.0.0`。
 - 编译引擎需要 CMake 和 Xcode 命令行工具（macOS）。想从 Hugging Face 下载模型，还需要 Homebrew 的 `openssl@3`（会静态链接进去，下载才能走 HTTPS）。
 - 模型需要的内存（或显存）。GGUF 模型是内存映射的，模型比空闲内存大也能跑，只是会慢。
 
@@ -60,7 +60,7 @@ node scripts/engine.mjs build
 
 ## 设置页
 
-在网页「插件」页打开本插件。
+在网页「插件」页打开本插件。同样的设置也在「设置 → 模型」页底部的「本地模型（llama.cpp）」里，两处是同一份设置，改哪边都一样。
 
 ### 引擎
 

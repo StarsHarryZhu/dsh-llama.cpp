@@ -1,6 +1,7 @@
 /**
- * dsh-llama-cpp browser half: the settings page on the Plugins screen, its
- * copy, and one stylesheet. Each is an effect of this plugin's context and is
+ * dsh-llama-cpp browser half: the settings page on the Plugins screen, the
+ * same settings at the bottom of Settings → Models, their copy, and one
+ * stylesheet. Each is an effect of this plugin's context and is
  * skipped (logged) if its host seat is missing.
  * @module dsh-llama-cpp/client
  */
@@ -8,7 +9,7 @@
 import { PACKAGE_NAME, PLUGIN_ID } from '../shared/settings.ts'
 import type { ClientContextLike, ConfigFormsLike, LocaleLike, SlotsLike } from './host.ts'
 import { en, zh } from './locales.ts'
-import { createSettings } from './settings.tsx'
+import { createModelsBlock, createSettings } from './settings.tsx'
 import css from './styles.css'
 
 export const name = PACKAGE_NAME
@@ -36,10 +37,18 @@ export function apply(ctx: ClientContextLike): void {
       const forms = scope.get?.('configForms') as ConfigFormsLike | undefined
       const scopedSlots = (scope.get?.('slots') as SlotsLike | undefined) ?? slots
       if (forms === undefined) return
-      const Settings = createSettings(forms.get(PLUGIN_ID))
+      const form = forms.get(PLUGIN_ID)
+      const Settings = createSettings(form)
       scopedSlots.inject('plugins.bundle.config', () => scopedSlots.register(
         { name: 'plugins.bundle.config', key: PACKAGE_NAME, locale: PACKAGE_NAME },
         Settings,
+      ))
+      // Settings → Models lists only providers with a settings namespace of their
+      // own, so the local models get a block in the page's footer seat instead.
+      const ModelsBlock = createModelsBlock(form)
+      scopedSlots.inject('settings.models.footer', () => scopedSlots.register(
+        { name: 'settings.models.footer', id: PACKAGE_NAME, order: 100, locale: PACKAGE_NAME },
+        ModelsBlock,
       ))
     })
   })

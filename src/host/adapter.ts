@@ -17,7 +17,7 @@ import type {
 import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
 import type { RunningModel } from './manager.ts'
 import { httpError, MODEL_EXITED_CODE, sseData, translate } from './sse.ts'
-import { chatRequest, effortsOf, resolveThinking, type ImageReader } from './wire.ts'
+import { chatRequest, effortsOf, requestImageTarget, resolveThinking, type ImageReader, type ImageRequestTarget } from './wire.ts'
 import type { ExitInfo } from '../shared/status.ts'
 
 /** What the adapter needs from the plugin. */
@@ -61,8 +61,10 @@ export class LlamaCppAdapter extends LlmAdapter {
     return undefined
   }
 
-  override imageRequestTarget(_provider: string, _model: string, image: ImageAttachmentRef): { width: number; height: number; maxBytes: number } {
-    return { width: image.width, height: image.height, maxBytes: image.bytes }
+  // DSH 0.3 reads `maxImageBytes` and `imageTargetBytes`. `maxBytes` is ignored there; it only
+  // satisfies the 0.2.2 typings the development toolchain still links (`scripts/link-dev.mjs`).
+  override imageRequestTarget(_provider: string, _model: string, image: ImageAttachmentRef): ImageRequestTarget & { maxBytes: number } {
+    return { ...requestImageTarget(image), maxBytes: image.bytes }
   }
 
   override listModels(provider: string): Promise<readonly LlmModelInfo[]> {

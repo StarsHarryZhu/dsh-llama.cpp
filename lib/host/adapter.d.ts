@@ -7,7 +7,7 @@ import { LlmAdapter } from '@deepseek-ai/dsh-llm';
 import type { GenerateOptions, LlmModelInfo, LlmProviderInfo, LlmResolvedModelInfo, PreparedAdapterCall, StreamChunk } from '@deepseek-ai/dsh-llm';
 import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment';
 import type { RunningModel } from './manager.ts';
-import { type ImageReader } from './wire.ts';
+import { type ImageReader, type ImageRequestTarget } from './wire.ts';
 import type { ExitInfo } from '../shared/status.ts';
 /** What the adapter needs from the plugin. */
 export interface AdapterDeps {
@@ -27,9 +27,7 @@ export declare class LlamaCppAdapter extends LlmAdapter {
     providerInfo(provider: string): LlmProviderInfo;
     providerRetryPolicy(_provider: string): undefined;
     imageRequestPricing(_provider: string, _model: string): undefined;
-    imageRequestTarget(_provider: string, _model: string, image: ImageAttachmentRef): {
-        width: number;
-        height: number;
+    imageRequestTarget(_provider: string, _model: string, image: ImageAttachmentRef): ImageRequestTarget & {
         maxBytes: number;
     };
     listModels(provider: string): Promise<readonly LlmModelInfo[]>;

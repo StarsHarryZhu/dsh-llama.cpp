@@ -7,10 +7,10 @@ const read = (path: string) => readFileSync(join(ROOT, path), 'utf8')
 const manifest = JSON.parse(read('package.json')) as Record<string, any>
 
 describe('package identity', () => {
-  it('is dsh-llama-cpp 0.1.0 for DeepSeek Harness 0.2.2 up to 0.3', () => {
+  it('is dsh-llama-cpp 0.2.0 for DeepSeek Harness 0.3.0, prereleases included, up to 0.3.1', () => {
     expect(manifest.name).toBe('dsh-llama-cpp')
-    expect(manifest.version).toBe('0.1.0')
-    expect(manifest.engines.dsh).toBe('>=0.2.2-alpha.2 <0.3.0-0')
+    expect(manifest.version).toBe('0.2.0')
+    expect(manifest.engines.dsh).toBe('>=0.3.0-0 <0.3.1-0')
     expect(manifest.peerDependencies['@deepseek-ai/dsh-llm']).toBe(manifest.engines.dsh)
   })
 

@@ -1,4 +1,10 @@
 /* dsh-llama-cpp settings page. Colors come from the host's design tokens. */
+.dsh-llama-cpp-models-block {
+  display: flex; flex-direction: column; gap: 8px; margin-top: 24px; padding-top: 20px;
+  border-top: 1px solid var(--dsw-alias-border-l2);
+}
+.dsh-llama-cpp-models-block-title { margin: 0; font-size: 15px; font-weight: 600; }
+.dsh-llama-cpp-models-block > .dsh-llama-cpp-settings { margin-top: 8px; }
 .dsh-llama-cpp-settings { display: flex; flex-direction: column; gap: 18px; font-size: 13px; }
 .dsh-llama-cpp-section { display: flex; flex-direction: column; gap: 8px; }
 .dsh-llama-cpp-section h3 { margin: 0; font-size: 14px; font-weight: 600; }

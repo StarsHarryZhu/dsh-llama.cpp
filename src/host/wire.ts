@@ -76,6 +76,26 @@ export interface ChatMessage {
   tool_call_id?: string
 }
 
+/** The image size and byte budgets DSH 0.3 asks of `imageRequestTarget` and `readImageRequest`. */
+export interface ImageRequestTarget {
+  width: number
+  height: number
+  /** Hard limit on the encoded bytes. */
+  maxImageBytes: number
+  /** Preferred encoded size, no greater than `maxImageBytes`. */
+  imageTargetBytes: number
+}
+
+/**
+ * The request version of a stored image for a local server: the normalized
+ * image as it is, since llama-server has no request byte limit to meet.
+ * @param ref - the stored image.
+ * @returns its own dimensions and size as both byte budgets.
+ */
+export function requestImageTarget(ref: ImageAttachmentRef): ImageRequestTarget {
+  return { width: ref.width, height: ref.height, maxImageBytes: ref.bytes, imageTargetBytes: ref.bytes }
+}
+
 /** Reads one image's request bytes (`attachments.readImageRequest`). */
 export type ImageReader = (ref: ImageAttachmentRef, signal?: AbortSignal) => Promise<{ data: Uint8Array; mediaType: string }>
 

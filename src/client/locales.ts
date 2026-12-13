@@ -5,6 +5,8 @@
 
 export const zh: Record<string, string> = {
   'summary.none': '还没有添加模型',
+  'modelsPage.title': '本地模型（llama.cpp）',
+  'modelsPage.intro': '由 dsh-llama-cpp 插件提供，和插件页里的是同一份设置。启动后的模型会出现在模型选择器里。',
   'summary.some': '{count} 个模型，{running} 个运行中',
   'loading': '正在读取…',
   'readonly': '当前配置文件不可写。',
@@ -169,6 +171,8 @@ export const zh: Record<string, string> = {
 
 export const en: Record<string, string> = {
   'summary.none': 'No models yet',
+  'modelsPage.title': 'Local models (llama.cpp)',
+  'modelsPage.intro': 'Provided by the dsh-llama-cpp plugin; the same settings as on its plugin page. Started models appear in the model picker.',
   'summary.some': '{count} models, {running} running',
   'loading': 'Loading…',
   'readonly': 'The profile is read-only.',
